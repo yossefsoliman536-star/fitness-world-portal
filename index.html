@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#07152f">
+  <meta name="description" content="Fitness World Members Portal">
+  <meta name="application-name" content="Fitness World">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Fitness World">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <title>Fitness World</title>
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#07101f;color:#fff}
+    body{min-height:100dvh;display:grid;place-items:center;padding:env(safe-area-inset-top) 20px env(safe-area-inset-bottom)}
+    main{width:min(100%,480px);text-align:center;padding:34px 24px;border:1px solid rgba(115,211,222,.25);border-radius:28px;background:linear-gradient(155deg,#102b50,#07101f 70%);box-shadow:0 20px 70px #0008}
+    .mark{width:92px;height:92px;margin:0 auto 18px;border-radius:26px;display:grid;place-items:center;background:linear-gradient(145deg,#25d3c4,#2769d8);font-size:34px;font-weight:900;letter-spacing:-2px;color:#061329;box-shadow:0 10px 35px #16b8bd55}
+    h1{font-size:29px;margin:0 0 8px}p{color:#c8d4e5;line-height:1.8;margin:0 0 22px}
+    button,a{font:inherit} .actions{display:grid;gap:12px}
+    .primary,.secondary{width:100%;min-height:52px;border-radius:16px;display:flex;align-items:center;justify-content:center;text-decoration:none;font-weight:750}
+    .primary{background:#f4d34f;color:#171717;border:0}.secondary{background:#ffffff0b;color:#fff;border:1px solid #ffffff30}
+    .note{font-size:12px;color:#9fb0c7;margin-top:18px}
+  </style>
+</head>
+<body>
+  <main>
+    <div class="mark" aria-label="Fitness World">FW</div>
+    <h1>Fitness World</h1>
+    <p>بوابة المشتركين<br>اضغط لفتح حسابك في تطبيق Fitness World.</p>
+    <div class="actions">
+      <a class="primary" href="https://script.google.com/macros/s/AKfycbz6RwPKyu2NvfUlbBXOE4X_u9Xfqu5763daGY96k7OigJqR-ocp1LhgF9_lsIBwGYCn4w/exec">فتح بوابة المشتركين</a>
+      <button class="secondary" id="installBtn" type="button" hidden>تثبيت Fitness World</button>
+    </div>
+    <div class="note">يتطلب اتصالًا بالإنترنت. بيانات العضوية تُدار عبر خوادم Fitness World.</div>
+  </main>
+<script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js').catch(() => {}));
+  }
+  let installPrompt;
+  const installBtn = document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault(); installPrompt = event; installBtn.hidden = false;
+  });
+  installBtn.addEventListener('click', async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null; installBtn.hidden = true;
+  });
+  window.addEventListener('appinstalled', () => { installBtn.hidden = true; });
+</script>
+</body>
+</html>
